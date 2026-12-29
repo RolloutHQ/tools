@@ -4,17 +4,17 @@
   "account_id": "53183ff6564a6cd1da3072e6e2000efe",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
-  "workers_dev": true,
-  // The cutover to rollout.com adds the route below (rollout.com is a zone on
-  // this Cloudflare account). Until then the Worker is reachable only on its
-  // workers.dev address.
-  // "routes": [
-  //   { "pattern": "rollout.com/tools", "zone_name": "rollout.com" },
-  //   { "pattern": "rollout.com/tools/*", "zone_name": "rollout.com" },
-  //   { "pattern": "www.rollout.com/tools", "zone_name": "rollout.com" },
-  //   { "pattern": "www.rollout.com/tools/*", "zone_name": "rollout.com" },
-  //   { "pattern": "tools.rollout.com/*", "zone_name": "rollout.com" }
-  // ],
+  "workers_dev": false,
+  // rollout.com is a zone on this Cloudflare account. These routes took /tools over
+  // from the marketing proxy Worker (worker-white-morning-a23c), which used to send
+  // it to the old app on tools.rollout.com.
+  "routes": [
+    { "pattern": "rollout.com/tools", "zone_name": "rollout.com" },
+    { "pattern": "rollout.com/tools/*", "zone_name": "rollout.com" },
+    { "pattern": "www.rollout.com/tools", "zone_name": "rollout.com" },
+    { "pattern": "www.rollout.com/tools/*", "zone_name": "rollout.com" },
+    { "pattern": "tools.rollout.com/*", "zone_name": "rollout.com" }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
