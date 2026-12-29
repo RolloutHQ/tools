@@ -13,8 +13,9 @@ with Google and hands the page short-lived Rollout consumer tokens.
   `GOOGLE_CLIENT_ID` and only the basic `openid email profile` scopes. The Worker verifies the ID
   token (RS256 against Google's keys, audience, issuer, expiry, verified email, and a nonce bound to
   the browser by a cookie). No client secret is involved.
-- **Sessions.** A random 32-byte id in the `__Host-rt_session` cookie (`Secure`, `HttpOnly`,
-  `SameSite=Lax`, `Path=/`). D1 stores only its SHA-256, with the user. A session ends 7 days after
+- **Sessions.** A random 32-byte id in the `__Secure-rt_session` cookie (`Secure`, `HttpOnly`,
+  `SameSite=Lax`, no `Domain`, `Path=/tools`, so rollout.com's other paths, some of which are proxied
+  to third parties, never receive it). D1 stores only its SHA-256, with the user. A session ends 7 days after
   sign-in or after 24 hours without a request, whichever comes first.
 - **Sign-out.** "Sign out" deletes the session server-side. "Sign out everywhere" deletes every
   session of the user.

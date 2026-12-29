@@ -1,7 +1,7 @@
 import type { Env } from './env';
 
-export const SESSION_COOKIE = '__Host-rt_session';
-export const NONCE_COOKIE = '__Host-rt_nonce';
+export const SESSION_COOKIE = '__Secure-rt_session';
+export const NONCE_COOKIE = '__Secure-rt_nonce';
 
 /** A session ends 7 days after sign-in, or after 24 hours without a request. */
 export const SESSION_MAX_AGE_SECONDS = 7 * 24 * 3600;
@@ -38,11 +38,11 @@ export function readCookie(request: Request, name: string): string | undefined {
 }
 
 export function cookie(name: string, value: string, maxAgeSeconds: number) {
-  return `${name}=${value}; Path=/; Max-Age=${maxAgeSeconds}; Secure; HttpOnly; SameSite=Lax`;
+  return `${name}=${value}; Path=/tools; Max-Age=${maxAgeSeconds}; Secure; HttpOnly; SameSite=Lax`;
 }
 
 export function clearCookie(name: string) {
-  return `${name}=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Lax`;
+  return `${name}=; Path=/tools; Max-Age=0; Secure; HttpOnly; SameSite=Lax`;
 }
 
 export function newNonce() {
