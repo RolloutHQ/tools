@@ -20,6 +20,10 @@ export function App() {
   }, []);
 
   const handleSignOut = async (everywhere: boolean) => {
+    // Leave nothing of this app in the browser: Google stops picking the
+    // account by itself, and the color scheme Mantine saved is removed.
+    window.google?.accounts.id.disableAutoSelect();
+    window.localStorage.removeItem('mantine-color-scheme-value');
     try {
       setSession(await (everywhere ? signOutEverywhere() : signOut()));
     } catch (err) {

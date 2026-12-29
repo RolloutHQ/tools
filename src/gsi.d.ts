@@ -14,6 +14,7 @@ interface Window {
           auto_select?: boolean;
           use_fedcm_for_button?: boolean;
         }): void;
+        disableAutoSelect(): void;
         renderButton(
           parent: HTMLElement,
           options: { type?: string; theme?: string; size?: string; text?: string; shape?: string }
