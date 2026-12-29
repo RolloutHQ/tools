@@ -1,0 +1,44 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rollout-tools",
+  "account_id": "53183ff6564a6cd1da3072e6e2000efe",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  // rollout.com is a zone on this Cloudflare account. These routes took /tools over
+  // from the marketing proxy Worker (worker-white-morning-a23c), which used to send
+  // it to the old app on tools.rollout.com.
+  "routes": [
+    { "pattern": "rollout.com/tools", "zone_name": "rollout.com" },
+    { "pattern": "rollout.com/tools/*", "zone_name": "rollout.com" },
+    { "pattern": "www.rollout.com/tools", "zone_name": "rollout.com" },
+    { "pattern": "www.rollout.com/tools/*", "zone_name": "rollout.com" },
+    { "pattern": "tools.rollout.com/*", "zone_name": "rollout.com" }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // The Worker runs first on every request, so it can redirect old paths,
+    // serve the app's HTML and set the security headers on every response.
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "rollout-tools",
+      // `wrangler d1 create rollout-tools` prints the id to put here.
+      "database_id": "0b1080ca-dfd2-4026-862b-1e09dad98be0",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // Public: the Google OAuth client the app signs users in with.
+    "GOOGLE_CLIENT_ID": "139204012993-1c84fubni1p09f9avpovql8rtpf5d7q9.apps.googleusercontent.com",
+    "ROLLOUT_API_BASE_URL": "https://rollout-tools.rolloutapp.com/api"
+  },
+  // Secret, set with `wrangler secret put ROLLOUT_CONSUMER_SIGNING_SECRET`:
+  // the rollout-tools environment's consumer token signing secret.
+  "observability": { "enabled": true }
+}
