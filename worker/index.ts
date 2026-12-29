@@ -6,6 +6,8 @@ import { errorType, log } from './log';
 const APP_PATH = '/tools/workflows';
 // Pages of the old app that now go to the Workflows page.
 const OLD_PAGES = /^\/tools\/(perplexity-sms|sign-in|sign-up)(\/|$)/;
+// Hosts that served the old app. Their requests go to the app on rollout.com.
+const OLD_HOSTS = new Set(['tools.rollout.com', 'www.rollout.com']);
 
 function redirect(location: string) {
   return new Response(null, { status: 302, headers: { location } });
@@ -49,10 +51,13 @@ async function route(request: Request, env: Env, path: string): Promise<Response
 
 export default {
   async fetch(request, env): Promise<Response> {
-    const path = new URL(request.url).pathname;
+    const url = new URL(request.url);
+    const path = url.pathname;
     let res: Response;
     try {
-      res = await route(request, env, path);
+      res = OLD_HOSTS.has(url.hostname)
+        ? new Response(null, { status: 301, headers: { location: `https://rollout.com${APP_PATH}` } })
+        : await route(request, env, path);
     } catch (err) {
       log('request_failed', { reason: errorType(err) });
       res = text('Something went wrong', 500);

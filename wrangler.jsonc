@@ -8,7 +8,13 @@
   // The cutover to rollout.com adds the route below (rollout.com is a zone on
   // this Cloudflare account). Until then the Worker is reachable only on its
   // workers.dev address.
-  // "routes": [{ "pattern": "rollout.com/tools*", "zone_name": "rollout.com" }],
+  // "routes": [
+  //   { "pattern": "rollout.com/tools", "zone_name": "rollout.com" },
+  //   { "pattern": "rollout.com/tools/*", "zone_name": "rollout.com" },
+  //   { "pattern": "www.rollout.com/tools", "zone_name": "rollout.com" },
+  //   { "pattern": "www.rollout.com/tools/*", "zone_name": "rollout.com" },
+  //   { "pattern": "tools.rollout.com/*", "zone_name": "rollout.com" }
+  // ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
